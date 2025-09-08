@@ -18,7 +18,7 @@ const screenwidth = Dimensions.get("window").width - 24 -16 - 4
 export default function Profile(){
   let user = "anonymous"
   const [userEvents,setUserEvents]=useState([])
-  console.log("??????",userEvents)
+  // console.log("??????",userEvents)
 
   useEffect(() => {
     const handleFetchUserEvents= async () =>{
@@ -97,7 +97,6 @@ export default function Profile(){
          
         </View>
        
-
         {/* show events by user */}
         
           <View >

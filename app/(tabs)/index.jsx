@@ -8,7 +8,7 @@ import {getDocs,collection,query,orderBy} from "firebase/firestore"
 import{db}  from "@/config/firebase.config"
 
 export default function index(){
-  const [events,setEvents]=useState([])
+  const [events,setEvents]=useState( [])
 
   // fetches events from database
   useEffect(() => {
