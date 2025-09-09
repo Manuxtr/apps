@@ -4,6 +4,10 @@ import { SafeAreaProvider } from "react-native-safe-area-context";
 import FontAwesome from "@expo/vector-icons/FontAwesome";
 import MaterialIcons from "@expo/vector-icons/MaterialIcons";
 import { Pressable } from "react-native";
+import { db } from "@/config/firebase.config";
+import { onSnapshot, collection, query, where, orderBy } from "firebase/firestore";
+import { useEffect, useState } from "react"
+
 
 export default function Profile(){
   return(
@@ -20,6 +24,20 @@ export default function Profile(){
           <Text className="text-stone-600 tracking-widest">@adesule</Text>
         </View>
         {/*body section  */}
+          <View className="flex flex-row items-center justify-center gap-6">
+         <Link href={"/"} className=" flex flex-row items-center px-2 py-2 rounded-md bg-teal-700">
+            <View className=" flex flex-row items-center gap-3" >
+              <FontAwesome name="pencil-square-o" size={24} color="white"/>
+              <Text className="text-lg font-semibold text-white">Update profile</Text>
+            </View>
+         </Link>
+
+          <Pressable className="flex flex-row items-center px-3 py-2 rounded-md bg-red-700 gap-3">
+            <MaterialIcons name="logout" size={24} color="white"/>
+            <Text className="text-lg font-semibold text-white">Log out</Text>
+         </ Pressable>
+          
+        </View>
         <View className=" flex gap-3 border border-stone-300 rounded-md p-4">
           {/*this view is  aparent  */}
           <View className="flex flex-row justify-between">
@@ -48,20 +66,7 @@ export default function Profile(){
           </View>
         </View>
         {/* bottom section */}
-        <View className="flex flex-row items-center gap-6">
-         <Link href={"/"} className=" flex flex-row items-center px-2 py-2 rounded-md bg-teal-700">
-            <View className=" flex flex-row items-center gap-3" >
-              <FontAwesome name="pencil-square-o" size={24} color="white"/>
-              <Text className="text-lg font-semibold text-white">Update profile</Text>
-            </View>
-         </Link>
 
-          <Pressable className="flex flex-row items-center px-3 py-2 rounded-md bg-red-700 gap-3">
-            <MaterialIcons name="logout" size={24} color="white"/>
-            <Text className="text-lg font-semibold text-white">Log out</Text>
-         </ Pressable>
-          
-        </View>
       </SafeAreaView>
     </SafeAreaProvider>
   )
