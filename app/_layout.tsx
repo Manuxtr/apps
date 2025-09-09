@@ -32,6 +32,13 @@ export default function RootLayout() {
         title: "Event Details"
          }}/>
 
+        <Stack.Screen
+        name="update-events/[uid]"
+        options={{ 
+        headerShown: true,
+        title: "update Event"
+         }}/>
+
     </Stack>
   )
 }

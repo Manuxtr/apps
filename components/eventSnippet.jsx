@@ -13,10 +13,7 @@ import { Dimensions, Image, Pressable, StyleSheet, Text, View } from "react-nati
 // calculate screen width
 const screenWidth = Dimensions.get("window").width;
 
-
-
 export  function EventSnippet({data}){
-  
   const [expandText,setExpandText]=useState(false);
 
   const [fontsLoaded]=useFonts({
@@ -30,8 +27,6 @@ export  function EventSnippet({data}){
   };
 
   return(
-    
-
     <View className="flex gap-y-2">
        <Image
        style={{

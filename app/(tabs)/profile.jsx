@@ -1,15 +1,14 @@
 import { Link } from "expo-router";
-import { SafeAreaView, Text, View ,Image, Dimensions} from "react-native";
-import { SafeAreaProvider } from "react-native-safe-area-context";
+import { Dimensions, FlatList, Image, Pressable, Text, View } from "react-native";
+import { SafeAreaProvider ,SafeAreaView} from "react-native-safe-area-context";
+import { Seperator } from "@/components/ListSeperator";
+import { UserEventSnippet } from "@/components/UserEventSnippet";
+import { db } from "@/config/firebase.config";
 import FontAwesome from "@expo/vector-icons/FontAwesome";
 import MaterialIcons from "@expo/vector-icons/MaterialIcons";
-import { Pressable } from "react-native";
-import { getDocs ,collection,query,where,orderBy } from "firebase/firestore";
+import { collection, onSnapshot, query, where } from "firebase/firestore";
 import { useEffect, useState } from "react";
-import { Seperator } from "@/components/ListSeperator";
-import { FlatList } from "react-native";
-import {UserEventSnippet} from "@/components/UserEventSnippet"
-import { db } from "@/config/firebase.config";
+
 
 
 // 24 IS USED FOR PADDING ,16 FOR GAP,4 MEANT FOR UNACCOUNTED SPACES
@@ -19,22 +18,24 @@ export default function Profile(){
   let user = "anonymous"
   const [userEvents,setUserEvents]=useState([])
   // console.log("??????",userEvents)
-
+ 
   useEffect(() => {
-    const handleFetchUserEvents= async () =>{
+    const handleFetchUserEvents = async () => {
       const reData = [];
-      const q=query(
+      const q = query(
         collection(db,"events"),
         where("createdBy","==",user),
       );
 
-      const onSnap=await getDocs(q);
-      onSnap.docs.forEach(doc => reData.push({
-        id:doc.id,
-        data:doc.data()
-      }));
+     
+      onSnapshot(q,(onSnap) => {
+        onSnap.docs.forEach((doc) => reData.push({
+          id:doc.id,
+          data:doc.data()
+        }));
+        setUserEvents(reData);
+      });
       
-      setUserEvents(reData);
     }
 
     // call and execute function
@@ -93,31 +94,25 @@ export default function Profile(){
               <Text className="text-stone-600 tracking-wider text-lg">Institution</Text>
               <Text className="text-md text-stone-800">Amodu Bello University Zaria</Text>
           </View>
-
-         
-        </View>
-       
-        {/* show events by user */}
-        
-          <View >
-             <Text style={{fontSize:24,marginBottom:16}}>My Events</Text>
+        </View> 
+        <View >
+           <Text style={{fontSize:24,marginBottom:16}}>My Events</Text>
             <FlatList
               data={userEvents}
-              renderItem={({item}) =>{
+              renderItem={({item}) => {
               return(
-                <UserEventSnippet boxWidth={screenwidth/3} eventData={item}/>
+                <UserEventSnippet 
+                boxWidth={screenwidth/3} 
+                eventData={item}/>
                )
               }}
               horizontal={true}
               showsHorizontalScrollIndicator={false}
               keyExtractor={(item) => item.id}
-              ItemSeparatorComponent={() => <Seperator h={0} w={8}/> }
-              
+              ItemSeparatorComponent={() => <Seperator h={0} w={8}/> } 
               />
           </View>
       </SafeAreaView>
     </SafeAreaProvider>
   )
-
-
 }

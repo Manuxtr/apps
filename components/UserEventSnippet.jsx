@@ -1,21 +1,34 @@
+import { db } from "@/config/firebase.config";
 import { themeColors } from "@/utils/theme.utils";
 import Feather from "@expo/vector-icons/Feather";
-import { Image, Pressable, StyleSheet, TouchableOpacity, View ,Link,ActivityIndicator, Alert} from "react-native";
-import { db } from "@/config/firebase.config";
-import { doc, deleteDoc } from "firebase/firestore";
-import { useState } from "react";
+import { deleteDoc, doc } from "firebase/firestore";
+import { useEffect, useState } from "react";
+import { ActivityIndicator, Alert, Image, Link, StyleSheet, TouchableOpacity, View } from "react-native";
 
 
-export  function UserEventSnippet({eventData,boxWidth}){
-    const [isLoading,setIsLoading]=useState(true);
+// get id of event
+// perform getdoc
+// set data to state
+// performm update
+
+
+export  function UserEventSnippet({ eventData,boxWidth}){
+    const [isLoading,setIsLoading]=useState(false);
+    const [data,setData]=useState(undefined);
+
+    useEffect(()=>{
+        setData(eventData)
+    },[eventData])
 
     const handleDeleteEvent= async()=>{
         setIsLoading(true);
         try{
-            await deleteDoc(doc(db,"events",eventData.id));
+            await deleteDoc(doc(db,"events",data.id));
             Alert.alert("succesful",
             "Event deleted succesfully"
             [{text:"okay"}]);
+            setIsLoading(false);
+            setData(undefined); 
           
         }catch(error){
             Alert.alert("error",
@@ -24,7 +37,8 @@ export  function UserEventSnippet({eventData,boxWidth}){
         }
         setIsLoading(false);
     }
-    return(
+    if(data !== undefined){
+        return(
         <View style={{
             position:"relative",
             width:boxWidth,
@@ -33,12 +47,13 @@ export  function UserEventSnippet({eventData,boxWidth}){
             }}>
                
             <Image
-            style={{  width:boxWidth,
+            style={{  
+            width:boxWidth,
             height:160,
             borderRadius:8,
             resizeMode:"cover"
             }}
-            source={{uri:eventData.data.imgUrl}}
+            source={{uri:data.data.imgUrl}}
             />    
 
             <View style={styles.ctaBlock}>
@@ -46,9 +61,9 @@ export  function UserEventSnippet({eventData,boxWidth}){
                     {isLoading 
                 ?<ActivityIndicator size="small" color="#0000ff" />
 
-                :    <Feather name="trash-2" size={24} color="black" />}
+                : <Feather name="trash-2" size={24} color="black" />}
                 </TouchableOpacity>
-                <Link style={styles.ctaBorder}>
+                <Link href ="update-event[]"style={styles.ctaBorder}>
                     <View>
                         <Feather name="edit" size={24} color="black" />
                     </View>
@@ -58,6 +73,7 @@ export  function UserEventSnippet({eventData,boxWidth}){
             </View> 
          </View>
     )
+    };
 }
 
 const styles=StyleSheet.create({
