@@ -13,10 +13,7 @@ import { Dimensions, Image, Pressable, StyleSheet, Text, View } from "react-nati
 // calculate screen width
 const screenWidth = Dimensions.get("window").width;
 
-
-
 export  function EventSnippet({data}){
-  
   const [expandText,setExpandText]=useState(false);
 
   const [fontsLoaded]=useFonts({
@@ -30,8 +27,6 @@ export  function EventSnippet({data}){
   };
 
   return(
-    
-
     <View className="flex gap-y-2">
        <Image
        style={{
@@ -39,7 +34,7 @@ export  function EventSnippet({data}){
         height:400,
         resizeMode:"cover"
        }}
-       source={{uri:data.bannerUrl}}
+       source={{uri:data.imgUrl}}
        alt="event photo"
        />
        {/* interactions */}
@@ -62,7 +57,7 @@ export  function EventSnippet({data}){
 
              {/* RIGHT OF INTERACTION */}
           <View className="flex flex-row items-center gap-x-3">
-            <Span>N20,000</Span>
+            <Span>{data.fee}</Span>
             <Link href={`/event-details/[${data.id}]`}>
                 <Feather name="arrow-up-right" size={24} color="black"/>
             </Link>

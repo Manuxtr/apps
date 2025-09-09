@@ -4,9 +4,7 @@ import { SafeAreaProvider } from "react-native-safe-area-context";
 import FontAwesome from "@expo/vector-icons/FontAwesome";
 import MaterialIcons from "@expo/vector-icons/MaterialIcons";
 import { Pressable } from "react-native";
-import { db } from "@/config/firebase.config";
-import { onSnapshot, collection, query, where, orderBy } from "firebase/firestore";
-import { useEffect, useState } from "react"
+
 
 
 export default function Profile(){
