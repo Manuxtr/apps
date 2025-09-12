@@ -14,5 +14,5 @@
     ".expo/types/**/*.ts",
     "expo-env.d.ts",
     "nativewind-env.d.ts"
-, "app/event-details/[id].jsx", "app/(tabs)/index.jsx", "app/(tabs)/_layout.jsx", "app/(tabs)/profile.jsx", "app/(tabs)/saved.jsx", "app/about.jsx", "app/index.jsx"  ]
+, "app/event-details/[id].jsx", "app/(tabs)/index.jsx", "app/(tabs)/_layout.jsx", "app/(tabs)/profile.jsx", "app/(tabs)/saved.jsx", "app/about.jsx", "app/index.jsx", "app/_layout.jsx"  ]
 }

@@ -1,25 +1,29 @@
 import { EventSnippet } from "@/components/eventSnippet";
 import { Seperator } from "@/components/ListSeperator";
+import { db } from "@/config/firebase.config";
 import { themeColors } from "@/utils/theme.utils";
-import { useState ,useEffect } from "react";
+import { collection, onSnapshot } from "firebase/firestore";
+import { useEffect, useState } from "react";
 import { ActivityIndicator, FlatList, StyleSheet } from "react-native";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
-import {getDocs,collection,query,orderBy} from "firebase/firestore"
-import{db}  from "@/config/firebase.config"
 
 export default function index(){
   const [events,setEvents]=useState( [])
 
   // fetches events from database
   useEffect(() => {
-    const handleFetchData= async () =>{
-      const recievedData = []
-      const onSnap= await getDocs(collection(db,"events"));
-      onSnap.docs.forEach(doc => recievedData.push({
+    const handleFetchData=  () =>{
+      const q = collection(db,"events");
+
+      onSnapshot(q,(querySnapshot) => {
+        const recievedData = [];
+        querySnapshot.forEach(doc => recievedData.push({
         id:doc.id,
         data:doc.data()
       }))
+        
       setEvents(recievedData)
+      });
     }
     handleFetchData()
   },[])

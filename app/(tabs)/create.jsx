@@ -1,6 +1,7 @@
 import { HowtoCreateEvent } from "@/assets/local-data/how-create-events";
 import { schools } from "@/assets/local-data/school-list";
 import { themeColors } from "@/utils/theme.utils";
+import { useRouter } from "expo-router";
 import { addDoc, collection } from "firebase/firestore";
 import { useEffect, useState } from "react";
 import { ActivityIndicator, Alert, Platform, ScrollView, StatusBar, StyleSheet, Text, TextInput, TouchableOpacity, View } from "react-native";
@@ -17,17 +18,18 @@ const option = [
 
 
 export default function Create() {
-    const [title,setTitle]= useState("");
-    const [Description,setDescription]=useState("");
-    const [venue,setVenue]=useState("");
-    const [imgUrl,setimgUrl]=useState("");
-    const [fee,setFee]=useState(0);
-    const [schoolOptions,setschoolOptions]=useState([]);
-    const [selectedSchool,setselectedSchool]=useState(null);
-    const [date,setDate]=useState(new Date());
-    const [showPicker,setShowPicker]=useState(false);
-    const [loading,setLoading]=useState(false);
+    const [title,setTitle] = useState("");
+    const [Description,setDescription] = useState("");
+    const [venue,setVenue] = useState("");
+    const [imgUrl,setimgUrl] = useState("");
+    const [fee,setFee] = useState(0);
+    const [schoolOptions,setschoolOptions] = useState([]);
+    const [selectedSchool,setselectedSchool] = useState(null);
+    const [date,setDate] = useState(new Date());
+    const [showPicker,setShowPicker] = useState(false);
+    const [loading,setLoading] = useState(false);
 
+        const router = useRouter();
     // firebase handle create event
     const handleCreateEvent= async ()=>{
         setLoading(true);
@@ -38,7 +40,7 @@ export default function Create() {
             venue:venue,
             school:selectedSchool,
             date:"",
-            createdBy:"anonymous",
+            createdBy:"",
             createdAt:new Date().getTime(),
             imgUrl:imgUrl,
             fee:fee
@@ -52,7 +54,7 @@ export default function Create() {
                 {text:"Okay"},
                 {
                     text:"return",
-                    onPress:()=> console.log("to be implimented")
+                    onPress:() => router.replace("/(tabs)")
                 }
             ]
         )

@@ -1,10 +1,10 @@
 import { db } from "@/config/firebase.config";
 import { themeColors } from "@/utils/theme.utils";
 import Feather from "@expo/vector-icons/Feather";
+import { Link } from "expo-router";
 import { deleteDoc, doc } from "firebase/firestore";
 import { useEffect, useState } from "react";
-import { ActivityIndicator, Alert, Image, Link, StyleSheet, TouchableOpacity, View } from "react-native";
-
+import { ActivityIndicator, Alert, Image,  StyleSheet, TouchableOpacity, View } from "react-native";
 
 // get id of event
 // perform getdoc
@@ -12,38 +12,47 @@ import { ActivityIndicator, Alert, Image, Link, StyleSheet, TouchableOpacity, Vi
 // performm update
 
 
-export  function UserEventSnippet({ eventData,boxWidth}){
-    const [isLoading,setIsLoading]=useState(false);
-    const [data,setData]=useState(undefined);
+export function UserEventSnippet({ eventData,boxWidth}){
 
-    useEffect(()=>{
+    const [isLoading,setIsLoading] = useState(false);
+    const [data,setData] = useState(undefined);
+
+    useEffect(()=> {
         setData(eventData)
     },[eventData])
+    
 
-    const handleDeleteEvent= async()=>{
+    const handleDeleteEvent = async () => {
         setIsLoading(true);
+
         try{
             await deleteDoc(doc(db,"events",data.id));
-            Alert.alert("succesful",
-            "Event deleted succesfully"
-            [{text:"okay"}]);
+            Alert.alert("success",
+            "Event deleted ",
+            [{text:"okay"}]
+         );
             setIsLoading(false);
-            setData(undefined); 
+            setData(undefined); // in order to force component to reload
           
         }catch(error){
-            Alert.alert("error",
-                "Action could not be completed"
-                [{text:"Dismiss"}])
-        }
-        setIsLoading(false);
+            Alert.alert(
+                "error",
+                "Action could not be completed",
+                [{text:"Dismiss"}]
+             );
+            console.log("error deleting event",error);
+            setIsLoading(false);
+        }  
     }
+
     if(data !== undefined){
         return(
         <View style={{
             position:"relative",
             width:boxWidth,
             height:160,
-            borderRadius:8
+            borderRadius:8,
+            
             }}>
                
             <Image
@@ -53,45 +62,49 @@ export  function UserEventSnippet({ eventData,boxWidth}){
             borderRadius:8,
             resizeMode:"cover"
             }}
-            source={{uri:data.data.imgUrl}}
-            />    
-
+            source={{uri:data.data.imgUrl}}/>    
+           
             <View style={styles.ctaBlock}>
-                <TouchableOpacity onPress={handleDeleteEvent} style={styles.ctaBorder}>
-                    {isLoading 
-                ?<ActivityIndicator size="small" color="#0000ff" />
-
-                : <Feather name="trash-2" size={24} color="black" />}
+                <TouchableOpacity
+                    onPress={handleDeleteEvent} 
+                    style={styles.ctaBorder}>
+                    {isLoading
+                    ?
+                    <ActivityIndicator size="small" color="black"/>
+                    :
+                    <Feather name="trash-2" size={24} color="black"/>}
                 </TouchableOpacity>
-                <Link href ="update-event[]"style={styles.ctaBorder}>
-                    <View>
+                <Link href = {{pathname:"/update-events/[uid]",params:{uid:data.id}}}>
+                    <View style={styles.ctaBorder}>
                         <Feather name="edit" size={24} color="black" />
                     </View>
                 </Link>
-
                 
-            </View> 
-         </View>
-    )
-    };
-}
+            </View>
+          
 
-const styles=StyleSheet.create({
+         </View>
+        )
+    };
+};
+
+const styles = StyleSheet.create({
     ctaBlock:{
         position:"absolute",
         bottom:4,
         right:4,
         display:"flex",
         flexDirection:"row",
-        gap:12
+        gap:10
     },
     ctaBorder:{
-        height:42,
-        width:42,
-        borderRadius:50,
-        BackgroundColor:themeColors.lightGreen,
         display:"flex",
         justifyContent:"center",
-        alignItems:"center"
+        alignItems:"center",
+        height:32,
+        width:32,
+        borderRadius:50,
+        backgroundColor:themeColors.lightGreen,
+       
     }
 })

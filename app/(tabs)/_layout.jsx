@@ -3,8 +3,6 @@ import FontAwesome5 from "@expo/vector-icons/FontAwesome5";
 import MaterialIcons from "@expo/vector-icons/MaterialIcons";
 import { Tabs } from "expo-router";
 
-
-
 export default function _Layout(){
   return(
     <Tabs screenOptions={{
