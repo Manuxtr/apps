@@ -38,4 +38,4 @@ yarn-error.*
 
 app-example
 #my custom ignore
-*.config.js
+*.firebase.config.js
