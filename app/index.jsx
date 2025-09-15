@@ -4,6 +4,7 @@ export default function index(){
   return(
     <View style={{ flex: 1, justifyContent:"center", alignItems:"center" }}>
       <Text>Main Home screen</Text>
+      
     </View>
   )
 

@@ -2,11 +2,14 @@ import { HowtoCreateEvent } from "@/assets/local-data/how-create-events";
 import { schools } from "@/assets/local-data/school-list";
 import { themeColors } from "@/utils/theme.utils";
 import { useRouter } from "expo-router";
-import { addDoc, collection } from "firebase/firestore";
+import { addDoc, collection,query,orderBy } from "firebase/firestore";
 import { useEffect, useState } from "react";
 import { ActivityIndicator, Alert, Platform, ScrollView, StatusBar, StyleSheet, Text, TextInput, TouchableOpacity, View } from "react-native";
 import RNPickerSelect from 'react-native-picker-select';
 import { db } from "../../config/firebase.config";
+import { DateTimePicker } from "@react-native-community/datetimepicker";
+
+
 
 
 const option = [
@@ -39,7 +42,8 @@ export default function Create() {
             desc:Description,
             venue:venue,
             school:selectedSchool,
-            date:"",
+            date:new Date (`${date}`.gettime()),
+            // date:date.toLocaleString,
             createdBy:"",
             createdAt:new Date().getTime(),
             imgUrl:imgUrl,
@@ -59,7 +63,7 @@ export default function Create() {
             ]
         )
         // clear input data
-        setDate("");
+        setDate(new Date());
         setTitle("");
         setVenue("");
         setDescription("");
@@ -136,12 +140,12 @@ export default function Create() {
                         />
                     </View>
 
-                    {/* <View>
+                    <View>
                        <TouchableOpacity 
                        onPress={() => setShowPicker(true)}
                        style={styles.picker}
                        className="flex flex-row justify-between items-center">
-                        <Text className="font-bold text-lg  text-neutral-100">{formatTimestampToDate(date)}</Text>
+                        <Text className="font-bold text-lg  text-neutral-100">{new Date (`${date}`.gettime())}</Text>
                         <Text className="font-bold text-2xl text-neutral-100">Select Event DATE</Text>
                        </TouchableOpacity>
                         {showPicker && (
@@ -151,7 +155,7 @@ export default function Create() {
                             value={date}
                             onChange={onChange}/>
                         )}
-                    </View> */}
+                    </View>
 
                         <View>
                         <Text className="text-sx text-neutral-500">Event Venue:</Text>
@@ -175,7 +179,7 @@ export default function Create() {
                         title.length > 6 &&
                         Description.length > 3 &&
                         imgUrl.length > 8
-                        ? handleCreateEvent : () =>{}} style={styles.submitBtn}>
+                        ? handleCreateEvent : null} style={styles.submitBtn}>
                         <Text style={styles.btnText}>Create Event</Text>
                        {loading ===true && <ActivityIndicator size="large" color="white"/>}
                     </TouchableOpacity>
