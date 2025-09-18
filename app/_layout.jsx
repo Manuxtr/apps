@@ -1,5 +1,5 @@
 import { Stack } from "expo-router";
-import { AuthProvider,AuthContext } from "../config/context.config";
+import { AuthProvider,AuthContext } from "../config/context";
 import { useContext } from "react";
 import "./globals.css";
 
@@ -17,17 +17,22 @@ export default function RootLayout() {
       options={{
         headerShown:false,
       }}/>
+
       :
-      
+      <Stack.Screen
+      name="signin"
+      options={{
+        headerShown:false,
+        title:"Sign in"
+      }}/>
+      }
+
       <Stack.Screen
       name="signup"
       options={{
         headerShown:false,
         title:"Sign up"
       }}/>
-      }
-  
-      
       
       <Stack.Screen
       name="index"

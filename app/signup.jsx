@@ -1,14 +1,10 @@
-import { Link,useRouter } from "expo-router";
+import { Link, useRouter } from "expo-router";
 import { createUserWithEmailAndPassword } from "firebase/auth";
-import { useState  } from "react";
-import { ActivityIndicator, Alert, Image, StatusBar, StyleSheet, Text, TextInput, TouchableOpacity, View ,Platform} from "react-native";
-import { auth ,db} from "../config/firebase.config";
+import { addDoc, collection } from "firebase/firestore";
+import { useState } from "react";
+import { ActivityIndicator, Alert, Image, KeyboardAvoidingView, Platform, ScrollView, StatusBar, StyleSheet, Text, TextInput, TouchableOpacity, View } from "react-native";
+import { auth, db } from "../config/firebase";
 import { themeColors } from "../utils/theme.utils";
-import { SafeAreaView } from "react-native";
-import { SafeAreaProvider } from "react-native-safe-area-context";
-import { KeyboardAvoidingView } from "react-native";
-import { ScrollView } from "react-native";
-import { addDoc,collection } from "firebase/firestore";
 
 
 export default function Signup () {
@@ -40,7 +36,8 @@ export default function Signup () {
                 Alert.alert(
                 "Message",
                 "You account was created",
-                [{ text: "Okay" },{text: "Go to Home",onPress: () => router.replace("/(tabs)")}]
+                [{ text: "Okay" },{text: "Go to Home",
+                    onPress: () => router.replace("/(tabs)")}]
             );
              }
             setIsLoading(false);
@@ -158,7 +155,7 @@ export default function Signup () {
                         <Link href="/about" style={styles.footerLink}>
                             <Text>About Unipeers</Text>
                         </Link>
-                        <Link href="(tabs)" style={styles.footerLink}>
+                        <Link href="/home" style={styles.footerLink}>
                             <Text>Home</Text>
                         </Link>
                     </View>

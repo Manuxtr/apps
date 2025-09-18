@@ -5,7 +5,7 @@ import { doc ,getDoc,updateDoc} from "firebase/firestore";
 import { useEffect, useState } from "react";
 import { ActivityIndicator, Alert, Platform, ScrollView, StatusBar, StyleSheet, Text, TextInput, TouchableOpacity, View } from "react-native";
 import RNPickerSelect from 'react-native-picker-select';
-import { db } from "../../config/firebase.config";
+import { db } from "../../config/firebase";
 import { useLocalSearchParams, useRouter } from "expo-router";
 
 
@@ -27,7 +27,6 @@ export default function UpDateEvent() {
 
     useEffect(() => {
        const fetchEventData = async () => {
-        if(!uid) return;
 
         try {
             setLoading(false);

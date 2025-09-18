@@ -1,4 +1,4 @@
-import { db } from "@/config/firebase.config";
+import { db } from "../config/firebase";
 import { themeColors } from "@/utils/theme.utils";
 import Feather from "@expo/vector-icons/Feather";
 import { Link } from "expo-router";
@@ -20,7 +20,7 @@ export function UserEventSnippet({ eventData,boxWidth}){
     useEffect(()=> {
         setData(eventData)
     },[eventData])
-    
+   
 
     const handleDeleteEvent = async () => {
         setIsLoading(true);
@@ -48,7 +48,7 @@ export function UserEventSnippet({ eventData,boxWidth}){
     if(data !== undefined){
         return(
         <View style={{
-            position:"relative",
+            // position:"relative",
             width:boxWidth,
             height:160,
             borderRadius:8,

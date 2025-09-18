@@ -1,6 +1,6 @@
 import { EventSnippet } from "@/components/eventSnippet";
 import { Seperator } from "@/components/ListSeperator";
-import { db } from "@/config/firebase.config";
+import { db } from "../../config/firebase";
 import { themeColors } from "@/utils/theme.utils";
 import { collection, onSnapshot, orderBy, query } from "firebase/firestore";
 import { useEffect, useState } from "react";
@@ -8,11 +8,11 @@ import { ActivityIndicator, FlatList, StyleSheet } from "react-native";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 
 export default function index(){
-  const [events,setEvents]=useState([])
+  const [events,setEvents] = useState([])
 
   // fetches events from database
   useEffect(() => {
-    const handleFetchData=  () =>{
+    const handleFetchData =  () => {
       const q = query(collection(db,"events"),orderBy("createdAt","desc"))
 
       onSnapshot(q,(querySnapshot) => {
@@ -39,7 +39,7 @@ if (events.length > 0) {
         ItemSeparatorComponent={() => (<Seperator h={32}w={0}/>)}
         renderItem={({item}) =>{
         return(
-          <EventSnippet data={item.data}/>
+          <EventSnippet id={item.id} data={item.data}/>
         )
         }}
         keyExtractor={(item) => item.id}

@@ -1,11 +1,10 @@
-import { Link ,useRouter} from "expo-router";
+import { Link, useRouter } from "expo-router";
 import { signInWithEmailAndPassword } from "firebase/auth";
 import { useState } from "react";
-import { ActivityIndicator, Alert, Image, StatusBar, StyleSheet, Text, TextInput, TouchableOpacity, View,Platform } from "react-native";
-import { auth } from "../config/firebase.config";
-import { themeColors } from "../utils/theme.utils";
-import { SafeAreaView } from "react-native";
+import { ActivityIndicator, Alert, Image, Platform, SafeAreaView, StatusBar, StyleSheet, Text, TextInput, TouchableOpacity, View } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
+import { auth } from "../config/firebase";
+import { themeColors } from "../utils/theme.utils";
 
 
 export default function Signin () {

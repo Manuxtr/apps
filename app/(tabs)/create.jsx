@@ -3,11 +3,12 @@ import { schools } from "@/assets/local-data/school-list";
 import { themeColors } from "@/utils/theme.utils";
 import { useRouter } from "expo-router";
 import { addDoc, collection,query,orderBy } from "firebase/firestore";
-import { useEffect, useState } from "react";
+import { useEffect, useState ,useContext} from "react";
 import { ActivityIndicator, Alert, Platform, ScrollView, StatusBar, StyleSheet, Text, TextInput, TouchableOpacity, View } from "react-native";
 import RNPickerSelect from 'react-native-picker-select';
-import { db } from "../../config/firebase.config";
+import { db } from "../../config/firebase";
 import { DateTimePicker } from "@react-native-community/datetimepicker";
+import {AuthContext} from "../../config/context"
 
 
 
@@ -21,6 +22,7 @@ const option = [
 
 
 export default function Create() {
+    const {currentUser} = useContext(AuthContext)
     const [title,setTitle] = useState("");
     const [Description,setDescription] = useState("");
     const [venue,setVenue] = useState("");
@@ -34,17 +36,17 @@ export default function Create() {
 
         const router = useRouter();
     // firebase handle create event
-    const handleCreateEvent= async ()=>{
+    const handleCreateEvent= async () => {
         setLoading(true);
         try {
-            const docRef=addDoc(collection(db,"events"),{
+            const docRef = addDoc(collection(db,"events"),{
             title:title,
             desc:Description,
             venue:venue,
             school:selectedSchool,
-            date:new Date (`${date}`.gettime()),
+            // date:new Date (`${date}`.gettime()),
             // date:date.toLocaleString,
-            createdBy:"",
+            createdBy:currentUser.uid,
             createdAt:new Date().getTime(),
             imgUrl:imgUrl,
             fee:fee
@@ -140,7 +142,7 @@ export default function Create() {
                         />
                     </View>
 
-                    <View>
+                    {/* <View>
                        <TouchableOpacity 
                        onPress={() => setShowPicker(true)}
                        style={styles.picker}
@@ -155,7 +157,7 @@ export default function Create() {
                             value={date}
                             onChange={onChange}/>
                         )}
-                    </View>
+                    </View> */}
 
                         <View>
                         <Text className="text-sx text-neutral-500">Event Venue:</Text>
@@ -178,7 +180,8 @@ export default function Create() {
                     <TouchableOpacity onPress={
                         title.length > 6 &&
                         Description.length > 3 &&
-                        imgUrl.length > 8
+                        imgUrl.length > 8 &&
+                        currentUser
                         ? handleCreateEvent : null} style={styles.submitBtn}>
                         <Text style={styles.btnText}>Create Event</Text>
                        {loading ===true && <ActivityIndicator size="large" color="white"/>}
