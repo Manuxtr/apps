@@ -157,7 +157,7 @@ onSnapshot(q3,(onSnap) => {
 
             <View className="flex flex-row items-center gap-x-1">
             <TouchableOpacity onPress={!saves.includes(currentUser.uid)?handleSaveEvent : null}>
-                <MaterialIcons name="bookmark" size={24} color="black"/>
+                <MaterialIcons name="bookmark" size={24} color={likes.includes(currentUser.uid) ? "green" : "black"}/>
             </TouchableOpacity>
               <Span className="font-bold text-xs">{saves.length}</Span>
             </View>

@@ -1,17 +1,15 @@
 import { Link, useRouter } from "expo-router";
 import { signInWithEmailAndPassword } from "firebase/auth";
 import { useState } from "react";
-import { ActivityIndicator, Alert, Image, Platform, SafeAreaView, StatusBar, StyleSheet, Text, TextInput, TouchableOpacity, View } from "react-native";
-import { SafeAreaProvider } from "react-native-safe-area-context";
+import { ActivityIndicator, Alert, Image, KeyboardAvoidingView, Platform, ScrollView, StatusBar, StyleSheet, Text, TextInput, TouchableOpacity, View } from "react-native";
 import { auth } from "../config/firebase";
 import { themeColors } from "../utils/theme.utils";
-
 
 export default function Signin () {
     const [email,setEmail] = useState(""); 
     const [password,setPassword] = useState(""); 
     const [isLoading,setIsLoading] = useState(false);
-    
+
     const router = useRouter();
 
     const handleSignIn = async () => {
@@ -33,84 +31,92 @@ export default function Signin () {
     }
 
     return (
-        <SafeAreaProvider>
-            <SafeAreaView style={{marginTop: Platform.OS === 'android' ? StatusBar.currentHeight : 60, flex: 1}}>
+        <KeyboardAvoidingView
+            style={styles.wrapper}
+            behavior="padding"
+            keyboardVerticalOffset={Platform.select({
+                ios: 0,
+                android: -StatusBar.currentHeight,
+            })}>
+            <ScrollView
+                contentContainerStyle={styles.ScrollViewContainer}
+                showsVerticalScrollIndicator={false}>
                 <View style={styles.wrapper}>
                     {/* <StatusBar translucent={false} barStyle="light-content"/> */}
                     {/* header group */}
-                     <View style={styles.header}>
+                    <View style={styles.header}>
                         <Text style={styles.brandName}>Unipeers</Text>
                         <Text style={styles.brandDesc}>Where friends meets friends</Text>
                     </View>
 
                     {/* body group */}
                     <View style={styles.body}>
-                        <Text style={styles.bodyText}>Sign in to account</Text>
+                        <Text style={styles.bodyText}>Sign in to your account</Text>
 
                         {/* create account with google */}
                         <TouchableOpacity style={styles.signInBtn}>
-                        <Image
-                        style={{
-                        width: 36,
-                        height: 36,
-                        }}
-                        source={require("../assets/images/google.jpg")}/>
-                        <Text style={styles.signInText}>Google</Text>
+                            <Image
+                            style={{
+                                width: 36,
+                                height: 36,
+                            }}
+                            source={require("../assets/images/google.jpg")}/>
+                            <Text style={styles.signInText}>Google</Text>
                         </TouchableOpacity>
 
-                         {/* OR */}
+                        {/* OR */}
                         <View style={styles.orSec}>
-                             <View style={styles.line}></View>
-                                <Text style={styles.orText}>OR</Text>
+                            <View style={styles.line}></View>
+                            <Text style={styles.orText}>OR</Text>
                             <View style={styles.line}></View>
                         </View>
 
                         {/* create account with email and password */}
-                     <View style={styles.emailSec}>
-                        <TextInput
+                        <View style={styles.emailSec}>
+                            <TextInput
+                            autoCapitalize="none"
                             keyboardType="email-address"
                             style={styles.input}
                             placeholder="eg. johndoe@example.com"
                             value={email}
-                            onChangeText={(text) => setEmail(text)}
-                            />
-                        
-                        <TextInput
+                            onChangeText={(text) => setEmail(text)}/>
+                            
+                            <TextInput
                             secureTextEntry={true}
+                            autoCapitalize="none"
                             keyboardType="default"
                             style={styles.input}
                             placeholder="create password"
                             value={password}
                             onChangeText={(text) => setPassword(text)}/>
-                
-                            {password.length > 0 && email.length > 0 &&
+                            
                             <TouchableOpacity onPress={handleSignIn} style={styles.signInBtn}>
                                 {isLoading ? <ActivityIndicator size="large" color="white"/> :
-                             <Text style={styles.signInText}>Sign in</Text>}
-                            </TouchableOpacity>}
-                 </View>
+                                <Text style={styles.signInText}>Sign in</Text>}
+                            </TouchableOpacity>
+                        </View>
 
-                 {/* already have an account? */}
-                    <View style={styles.already}>
-                        <Text style={styles.alreadyText}>Don't have an account?</Text>
-                        <Link href="/signup" style={styles.alreadyLink}>
-                         <Text>Go to sign up</Text>
-                        </Link>
-                    </View>
+                        {/* already have an account? */}
+                        <View style={styles.already}>
+                            <Text style={styles.alreadyText}>Don't have an account?</Text>
+                            <Link href="/signup" style={styles.alreadyLink}>
+                                <Text>Go to sign up</Text>
+                            </Link>
+                        </View>
                     </View>
 
                     {/* bottom group */}
                     <View style={styles.footer}>
                         <Link href="/about" style={styles.footerLink}>
-                         <Text>About Unipeers</Text>
+                            <Text>About Unipeers</Text>
                         </Link>
                         <Link href="/about" style={styles.footerLink}>
                             <Text>Home</Text>
                         </Link>
                     </View>
                 </View>
-            </SafeAreaView>
-        </SafeAreaProvider>
+            </ScrollView>
+        </KeyboardAvoidingView>
     )
 }
 
@@ -123,6 +129,11 @@ const styles = StyleSheet.create({
     paddingTop: StatusBar.currentHeight,
     paddingBottom: 40
    }, 
+   ScrollViewContainer: {
+        flexGrow: 1,
+        justifyContent: "space-between",
+        marginBottom: 40,
+    },
    header: {
     display: "flex",
     flexDirection: "column",
@@ -132,7 +143,7 @@ const styles = StyleSheet.create({
    brandName: {
     fontSize: 46,
     fontWeight: "bold",
-    color: themeColors.gray300,
+    color: themeColors.gray300
    },
    brandDesc: {
     fontWeight: "bold",
@@ -151,8 +162,7 @@ const styles = StyleSheet.create({
    already: {
     display: "flex",
     flexDirection: "row",
-    gap: 4,
-    justifyContent:"center"
+    gap: 4
    },
    alreadyText: {
     color: themeColors.gray300
@@ -172,7 +182,7 @@ const styles = StyleSheet.create({
     borderRadius: 4
    },
    signInText: {
-    color: "white",
+    color: themeColors.gray100,
     fontSize: 22
    },
    footer: {

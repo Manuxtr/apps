@@ -6,13 +6,12 @@ import { ActivityIndicator, Alert, Image, KeyboardAvoidingView, Platform, Scroll
 import { auth, db } from "../config/firebase";
 import { themeColors } from "../utils/theme.utils";
 
-
 export default function Signup () {
     const [email,setEmail] = useState(""); 
     const [password,setPassword] = useState(""); 
     const [passwordConfirmation,setPasswordConfirmation] = useState(""); 
-    const [firstname,setFirstname] = useState(""); 
-    const [lastname,setLastname] = useState(""); 
+    const [firstName,setFirstName] = useState(""); 
+    const [lastName,setLastName] = useState(""); 
     const [isLoading,setIsLoading] = useState(false);
 
     const router = useRouter();
@@ -22,24 +21,24 @@ export default function Signup () {
 
         try {
             const currentUser = await createUserWithEmailAndPassword(auth,email,password);
-          
+
             // create new user records on firestore
-            const doc = await addDoc(collection(db,"user"),{
-                email:email,
-                uid:currentUser.user.uid,
-                firstname:firstname,
-                lastname:lastname,
-                createdAt:new Date().getTime()
+            const doc = await addDoc(collection(db,"users"),{
+                email: email,
+                uid: currentUser.user.uid,
+                firstName: firstName,
+                lastName: lastName,
+                createAt: new Date().getTime()
             });
 
-            if(doc.id){
+            if (doc.id) {
                 Alert.alert(
-                "Message",
-                "You account was created",
-                [{ text: "Okay" },{text: "Go to Home",
-                    onPress: () => router.replace("/(tabs)")}]
-            );
-             }
+                    "Message",
+                    "You account was created",
+                    [{ text: "Okay" },{text: "Go to Home",onPress: () => router.replace("/(tabs)")}]
+                );   
+            }
+
             setIsLoading(false);
         } catch (error) {
             Alert.alert(
@@ -53,17 +52,18 @@ export default function Signup () {
     }
 
     return (
-        <KeyboardAvoidingView 
-            style={styles.wrapper1} 
+        <KeyboardAvoidingView
+            style={styles.wrapper}
             behavior="padding"
             keyboardVerticalOffset={Platform.select({
-            ios: 0,
-            android: -StatusBar.currentHeight,
+                ios: 0,
+                android: -StatusBar.currentHeight,
             })}>
-            <ScrollView contentContainerStyle={styles.ScrollViewContainer}
+
+            <ScrollView
+                contentContainerStyle={styles.ScrollViewContainer}
                 showsVerticalScrollIndicator={false}>
-          
-                <View style={styles.wrapper1}>
+                <View style={styles.wrapper}>
                     {/* <StatusBar translucent={false} barStyle="light-content"/> */}
                     {/* header group */}
                     <View style={styles.header}>
@@ -122,17 +122,16 @@ export default function Signup () {
                             <TextInput
                             keyboardType="default"
                             style={styles.input}
-                            placeholder="firstname"
-                            value={firstname}
-                            onChangeText={(text) => setFirstname(text)}/>
-
+                            placeholder="first name"
+                            value={firstName}
+                            onChangeText={(text) => setFirstName(text)}/>
+                            
                             <TextInput
                             keyboardType="default"
                             style={styles.input}
-                            placeholder="lastname"
-                            value={lastname}
-                            onChangeText={(text) => setLastname(text)}/>
-                            
+                            placeholder="last name"
+                            value={lastName}
+                            onChangeText={(text) => setLastName(text)}/>
 
                             {password.length >= 8 && password == passwordConfirmation &&
                             <TouchableOpacity onPress={handleSignUp} style={styles.signInBtn}>
@@ -144,30 +143,23 @@ export default function Signup () {
                         {/* already have an account? */}
                         <View style={styles.already}>
                             <Text style={styles.alreadyText}>Already have an account?</Text>
-                            <Link href="/signin" style={styles.alreadyLink}>
-                                <Text>Go to sign in</Text>
-                            </Link>
+                            <Link href="/signin" style={styles.alreadyLink}>Go to sign in</Link>
                         </View>
                     </View>
 
                     {/* bottom group */}
                     <View style={styles.footer}>
-                        <Link href="/about" style={styles.footerLink}>
-                            <Text>About Unipeers</Text>
-                        </Link>
-                        <Link href="/home" style={styles.footerLink}>
-                            <Text>Home</Text>
-                        </Link>
+                        <Link href="/about" style={styles.footerLink}>About copreneur</Link>
+                        <Link href="/about" style={styles.footerLink}>Home</Link>
                     </View>
                 </View>
-       
             </ScrollView>
         </KeyboardAvoidingView>
     )
 }
 
 const styles = StyleSheet.create({
-   wrapper1: {
+   wrapper: {
     flex: 1,
     display: "flex",
     justifyContent: "space-between",
@@ -175,6 +167,11 @@ const styles = StyleSheet.create({
     paddingTop: StatusBar.currentHeight,
     paddingBottom: 40
    }, 
+   ScrollViewContainer: {
+        flexGrow: 1,
+        justifyContent: "space-between",
+        marginBottom: 40,
+    },
    header: {
     display: "flex",
     flexDirection: "column",
@@ -203,12 +200,10 @@ const styles = StyleSheet.create({
    already: {
     display: "flex",
     flexDirection: "row",
-    gap: 4,
-    justifyContent:"center"
+    gap: 4
    },
    alreadyText: {
-    color: themeColors.gray300,
-    
+    color: themeColors.gray300
    },
    alreadyLink: {
     color: themeColors.gray300,
@@ -225,10 +220,8 @@ const styles = StyleSheet.create({
     borderRadius: 4
    },
    signInText: {
-    color: "white",
-    fontSize: 22,
-    
-
+    color: themeColors.gray100,
+    fontSize: 22
    },
    footer: {
     display: "flex",
@@ -263,18 +256,5 @@ const styles = StyleSheet.create({
     borderRadius: 4,
     fontSize: 16,
     paddingHorizontal: 6
-   },
-   wrapper: {
-        flex: 1,
-        backgroundColor:"red",
-        paddingTop: StatusBar.currentHeight,
-    },
-    ScrollViewContainer: {
-        flexGrow: 1,
-        justifyContent: "space-between",
-        marginBottom: 40,
-    },
-    kybview:{
-
-    },
+   }
 });

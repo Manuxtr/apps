@@ -1,5 +1,5 @@
 
-export const HowtoCreateEvent=[
+export const HowtoCreateEvent =[
     {
         title:"Title",
         doc:"This is the first thing people will see! Make it catchy and descriptive. A great title clearly tells people what your event is about, like Yoga in the Park or Beginner's Code Workshop."

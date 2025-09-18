@@ -1,55 +1,53 @@
-import { EventSnippet } from "@/components/eventSnippet";
+import { EventSnippet } from "../../components/eventSnippet";
 import { Seperator } from "@/components/ListSeperator";
-import { db } from "../../config/firebase";
 import { themeColors } from "@/utils/theme.utils";
 import { collection, onSnapshot, orderBy, query } from "firebase/firestore";
 import { useEffect, useState } from "react";
 import { ActivityIndicator, FlatList, StyleSheet } from "react-native";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
+import { db } from "../../config/firebase";
 
-export default function index(){
-  const [events,setEvents] = useState([])
+export default function Index () {
+  const [events,setEvents] = useState([]);
 
-  // fetches events from database
+  // fetch events from database
   useEffect(() => {
-    const handleFetchData =  () => {
-      const q = query(collection(db,"events"),orderBy("createdAt","desc"))
+    const handleFetchData = () => {
+      const q = query(collection(db,"events"),orderBy("createdAt","desc"));
 
-      onSnapshot(q,(querySnapshot) => {
-        const recievedData = [];
-        querySnapshot.forEach(doc => recievedData.push({
-        id:doc.id,
-        data:doc.data()
-      }))
-        
-      setEvents(recievedData)
+      onSnapshot(q,(querySnapShot) => {
+        const receivedData = [];
+        querySnapShot.forEach(doc => receivedData.push({
+          id: doc.id,
+          data: doc.data()
+        }));
+
+        setEvents(receivedData);
       });
     }
+
     handleFetchData()
-  },[])
+  },[]);
 
-
-if (events.length > 0) {
-  
-  return(
-    <SafeAreaProvider>
-      <SafeAreaView style={{flex:1}}>
-        <FlatList
-        data={events}
-        ItemSeparatorComponent={() => (<Seperator h={32}w={0}/>)}
-        renderItem={({item}) =>{
-        return(
-          <EventSnippet id={item.id} data={item.data}/>
-        )
-        }}
-        keyExtractor={(item) => item.id}
-        />
-      </SafeAreaView>
-    </SafeAreaProvider>
-  )
-  
+  if (events.length > 0) {
+    return (
+      <SafeAreaProvider>
+        <SafeAreaView style={{ flex: 1 }}>
+          <FlatList
+          data={events}
+          ItemSeparatorComponent={() => (<Seperator h={32} w={0}/>)}
+          renderItem={({item}) => {
+            return (
+              <EventSnippet id={item.id} data={item.data}/>
+            )
+          }}
+          keyExtractor={(item) => item.id}
+          />
+        </SafeAreaView>
+      </SafeAreaProvider>
+    )
   } else {
-    return(
+    return (
       <SafeAreaProvider>
         <SafeAreaView style={styles.emptyWrapper}>
           <ActivityIndicator size="large" color={themeColors.darkGreen}/>
@@ -57,13 +55,13 @@ if (events.length > 0) {
       </SafeAreaProvider>
     )
   }
-} 
+}
 
 const styles = StyleSheet.create({
-  emptyWrapper:{
-    flex:1,
-    display:"flex",
-    justifyContent:"center",
-    alignItems:"center"
+  emptyWrapper: {
+    flex: 1,
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center"
   },
-});
+})
